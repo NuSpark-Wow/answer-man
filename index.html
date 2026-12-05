@@ -34,7 +34,7 @@
     var title = reason === "budget" ? "You've reached this month's limit" : reason === "preview" ? "This is a members feature" : "You've used your tries";
     var text = reason === "budget"
       ? "Your membership has hit its monthly usage limit. It resets at the start of next month. Questions? Contact us at nusparklearnwow.com/support."
-      : "Join LearnWow to unlock all 40+ experiences. 7-day trial, then $29.99/month. Cancel anytime.";
+      : "Join LearnWow to unlock all 50+ experiences. 7-day trial, then $29.99/month. Cancel anytime.";
     var box = document.createElement("div");
     box.setAttribute("style", "position:fixed;inset:0;z-index:2147483647;background:rgba(10,25,60,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif");
     var btn = "display:inline-block;margin:6px;padding:14px 28px;border-radius:40px;font-weight:800;font-size:17px;text-decoration:none;";
@@ -67,7 +67,7 @@
       nudged = true;
       var n = document.createElement("div");
       n.setAttribute("style", "position:fixed;left:12px;bottom:58px;z-index:2147483646;max-width:300px;background:#fff;color:#123166;border-radius:14px;padding:12px 14px;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.3);border-top:4px solid #F2B33D");
-      n.innerHTML = '<b>One try left!</b><br>Members get every one of the 40+ experiences, with no limits. Start with a 7-day trial and cancel anytime.<div style="margin-top:8px"><a target="_top" href="' + JOIN + '" style="background:#F2B33D;color:#123166;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none">See membership</a> <button type="button" style="background:none;border:0;color:#123166;text-decoration:underline;cursor:pointer;font-size:13px">Got it</button></div>';
+      n.innerHTML = '<b>One try left!</b><br>Members get every one of the 50+ experiences, with no limits. Start with a 7-day trial and cancel anytime.<div style="margin-top:8px"><a target="_top" href="' + JOIN + '" style="background:#F2B33D;color:#123166;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none">See membership</a> <button type="button" style="background:none;border:0;color:#123166;text-decoration:underline;cursor:pointer;font-size:13px">Got it</button></div>';
       n.querySelector("button").onclick = function () { n.remove(); };
       (document.body || document.documentElement).appendChild(n);
       setTimeout(function () { if (n.parentNode) n.remove(); }, 15000);
@@ -300,6 +300,59 @@
   .ig .tip{font-size:12.5px;color:var(--cream-dim);margin-top:10px;line-height:1.5}
   @media (max-width:720px){ .ig .igbtns a,.ig .igbtns button{flex:1 1 100%} .ig textarea{height:200px} }
 
+/* moving hourglass (Learn...Wow! waiting indicator) */
+.hg{display:inline-block;width:34px;height:48px;position:relative;animation:hgflip 2.4s ease-in-out infinite;flex:none}
+.hg:before,.hg:after{content:"";position:absolute;left:0;width:34px;height:22px;border:3px solid #d9b45a;box-sizing:border-box}
+.hg:before{top:0;border-radius:4px 4px 50% 50%/4px 4px 100% 100%;background:linear-gradient(#f7ecd2,#f7ecd2) center bottom/100% 0 no-repeat;animation:hgdrain 2.4s linear infinite}
+.hg:after{bottom:0;border-radius:50% 50% 4px 4px/100% 100% 4px 4px;background:linear-gradient(#f7ecd2,#f7ecd2) center bottom/100% 0 no-repeat;animation:hgfill 2.4s linear infinite}
+.loading.small .hg{transform:scale(.75);animation-name:hgflipsm}
+.hg-sm{transform:scale(.5);margin:-12px -8px;animation-name:hgflipxs}
+@keyframes hgdrain{0%{background-size:100% 70%}80%,100%{background-size:100% 0}}
+@keyframes hgfill{0%{background-size:100% 0}80%,100%{background-size:100% 70%}}
+@keyframes hgflip{0%,80%{transform:rotate(0)}100%{transform:rotate(180deg)}}
+@keyframes hgflipsm{0%,80%{transform:scale(.75) rotate(0)}100%{transform:scale(.75) rotate(180deg)}}
+@keyframes hgflipxs{0%,80%{transform:scale(.5) rotate(0)}100%{transform:scale(.5) rotate(180deg)}}
+/* realistic AI image under each step photo */
+.photo .ph img.on{cursor:zoom-in}
+.ai-area{padding:0 10px 10px}
+.ai-btn{display:block;width:100%;border:2px solid #f7ecd2;background:#fff;color:#f7ecd2;border-radius:999px;padding:9px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:42px}
+.ai-btn:hover{background:#eef5fc}
+.ai-wait{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13.5px;font-weight:700;padding:6px 2px}
+.ai-pic img{width:100%;border-radius:10px;display:block;cursor:zoom-in;margin-top:4px}
+.ai-label{font-size:12px;color:#b45309;font-weight:800;margin:6px 0}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ai-dl{border:1px solid #c9d2db;background:#f4f7fa;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.ai-tweak{margin-top:8px}
+.ai-tweak label{display:block;font-size:12.5px;font-weight:800;color:var(--steel);margin-bottom:4px}
+.ai-trow{display:flex;gap:6px}
+.ai-trow input{flex:1;min-width:0;border:1px solid #c9d2db;border-radius:9px;padding:8px 9px;font:inherit;font-size:16px;outline:none}
+.ai-trow input:focus{border-color:#f7ecd2}
+.ai-trow button{flex:none;border:0;border-radius:9px;background:#f7ecd2;color:#fff;font-weight:800;padding:0 12px;cursor:pointer}
+.ai-trow button:disabled{opacity:.5}
+.ai-hint{font-size:11.5px;color:var(--soft);margin-top:4px}
+.ai-note{font-size:12.5px;color:#9a3412;margin-top:6px}
+/* tap to enlarge: opens right where the picture is */
+.lwlb{position:absolute;left:0;right:0;top:0;background:rgba(10,16,24,.93);display:none;z-index:99999;padding:0 12px}
+.lwlb-in{position:relative;max-width:1100px;margin:0 auto;padding:52px 0 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lwlb img{width:100%;height:auto;border-radius:10px;background:#fff}
+.lwlb .x{position:absolute;top:4px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:30px;cursor:pointer;line-height:1}
+.lwlb .lbl{color:#d9b45a;font-size:13px;font-weight:700}
+.lwlb .dl{border:1px solid #d9b45a;background:transparent;color:#d9b45a;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.lwlb .hide,.ai-area .hide{display:none !important}
+@media print{.ai-btn,.ai-tweak,.ai-dl,.lwlb{display:none !important}}
+/* gold-theme colors for the AI picture area */
+#aiSlot .ai-area{padding:4px 0 14px;max-width:640px}
+.ai-btn{border-color:var(--gold-hi);background:transparent;color:var(--gold-hi)}
+.ai-btn:hover{background:rgba(217,180,90,.14)}
+.ai-wait,.ai-hint{color:var(--cream-dim)}
+.ai-label{color:var(--gold-hi)}
+.ai-dl{background:transparent;border-color:rgba(247,236,210,.35);color:var(--cream)}
+.ai-tweak label{color:var(--cream)}
+.ai-trow input{background:rgba(20,14,4,.45);border-color:rgba(247,236,210,.35);color:var(--cream)}
+.ai-trow input:focus{border-color:var(--gold-hi)}
+.ai-trow button{background:var(--gold-hi);color:var(--ink)}
+.ai-note{color:#ffb9a0}
+.hide{display:none !important}
   .thinking{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--cream);padding:18px 4px}
   .dots span{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:50%;background:var(--gold-hi);animation:b 1s infinite}
   .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
@@ -475,6 +528,7 @@
 </div>
 <div id="ts"></div>
 
+<div class="lwlb" id="lwlb"><div class="lwlb-in" id="lwlbIn"><button class="x" aria-label="Close" id="lwlbX">&times;</button><img id="lwlbImg" alt=""><div class="lbl hide" id="lwlbLbl">AI illustration, not a real photo</div><button class="dl hide" id="lwlbDl">&#11015; Download Picture</button></div></div>
 <script>
 (function(){
   // Where each "Explore more" link goes. Swap in the exact page links when ready.
@@ -612,7 +666,7 @@
             : payload.mode === "combine" ? "Mr. Paul is blending both answers into one report… about a minute"
             : "Mr. Paul is looking that up…";
     lightUp(false);
-    var thinkHtml = '<span class="dots"><span></span><span></span><span></span></span><span>' + msg + '</span>';
+    var thinkHtml = '<span class="hg hg-sm" aria-hidden="true"></span><span>' + msg + '</span>';
     if (payload.kind === "ranking" && !isFollow && payload.followIndex === undefined) thinkHtml += '<button class="stop" type="button">Stop</button>';
     var ctrl = window.AbortController ? new AbortController() : null;
     var stopped = false;
@@ -980,6 +1034,7 @@
     if (payload.kind === "question" && card.alternatives && card.alternatives.length){
       html += '<div class="alts"><span>Did you mean:</span>' + card.alternatives.map(function(a){ return '<button class="alt" type="button">' + esc(a) + '</button>'; }).join("") + '</div>';
     }
+    html += '<div id="aiSlot"></div>';
     html += '<div class="actions">';
     if (payload.kind === "question" && card.type !== "redirect"){
       html += sizeButtons(payload.mode || "normal", "data-mode");
@@ -1004,6 +1059,13 @@
     html += '<div class="follow-label">Not quite right, or want to know more? Ask a follow-up.</div>' +
             '<form class="follow" id="fForm" autocomplete="off"><input id="fInput" maxlength="300" aria-label="Follow-up or clarification"><button id="fGo" type="submit">Ask</button></form>';
     out.innerHTML = html;
+    { const slot = document.getElementById("aiSlot");
+      const topic = String(card.title || card.question || "").trim();
+      if (slot && payload.kind === "question" && card.type !== "redirect" && topic && !BLOCK_WORDS.test(topic + " " + (card.question || ""))) {
+        aiName = topic;
+        const plain = String(cardText(card) || "").replace(/\s+/g, " ").slice(0, 260);
+        slot.appendChild(aiArea("A realistic, true-to-life photo that helps explain this answer: " + topic + ". " + plain));
+      } }
     if (card.question && payload.kind === "question" && payload.mode === "normal") document.getElementById("qInput").value = card.question;
     lightUp(card.type !== "redirect");
     state.lastAnswer = cardText(card);
@@ -1047,6 +1109,96 @@
       });
     });
   }
+
+/* ---------- "See a Realistic AI Image" (Gemini, made only when tapped, kept for this visit only) ---------- */
+let aiName = "";
+const aiMem = {};
+function aiEl(tag, props, ...kids){
+  const n = document.createElement(tag);
+  for (const k in (props || {})) {
+    if (k === "text") n.textContent = props[k];
+    else if (k === "class") n.className = props[k];
+    else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), props[k]);
+    else n.setAttribute(k, props[k]);
+  }
+  kids.forEach(c => n.append(c));
+  return n;
+}
+
+function aiArea(desc){
+  const key = desc.slice(0, 300);
+  const box = aiEl("div", { class: "ai-area" });
+  const btn = aiEl("button", { class: "ai-btn", type: "button", text: "✨ See a Realistic AI Image" });
+  const wait = aiEl("div", { class: "ai-wait hide" }, aiEl("span", { class: "hg hg-sm", "aria-hidden": "true" }), aiEl("span", { text: "Making a realistic picture (about 30 seconds)…" }));
+  const note = aiEl("div", { class: "ai-note hide" });
+  const pic = aiEl("div", { class: "ai-pic hide" });
+  box.append(btn, wait, pic, note);
+  let cur = null, tweaks = 0;
+  const show = d => {
+    cur = d; pic.innerHTML = "";
+    const im = aiEl("img", { src: "data:" + d.type + ";base64," + d.data, alt: "AI illustration", title: "Tap to see it bigger" });
+    im.addEventListener("click", () => openBig(im, cur));
+    const input = aiEl("input", { type: "text", maxlength: "200", autocomplete: "off", "aria-label": "Change the picture" });
+    const go = aiEl("button", { type: "button", text: "Update" });
+    const tweak = async () => {
+      const change = input.value.trim(); if (!change) return;
+      if (tweaks >= 4) { note.textContent = "That's the most changes for one picture."; note.classList.remove("hide"); return; }
+      go.disabled = true; note.classList.add("hide"); wait.classList.remove("hide");
+      try { const d2 = await callAi({ prompt: desc, edit: cur, change }); tweaks++; aiMem[key] = d2; show(d2); }
+      catch(e){ note.textContent = e.message; note.classList.remove("hide"); go.disabled = false; }
+      wait.classList.add("hide");
+    };
+    go.onclick = tweak; input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); tweak(); } });
+    pic.append(im, aiEl("div", { class: "ai-label", text: "AI illustration, not a real photo" }),
+      aiEl("div", { class: "ai-row" }, aiEl("button", { class: "ai-dl", type: "button", text: "⬇ Download Picture", onclick: () => downloadPic(cur) })),
+      aiEl("div", { class: "ai-tweak" }, aiEl("label", { text: "Change the picture?" }), aiEl("div", { class: "ai-trow" }, input, go),
+        aiEl("div", { class: "ai-hint", text: "Examples: zoom in closer · show it from above · show it as it looked long ago" })));
+    pic.classList.remove("hide"); btn.classList.add("hide");
+  };
+  if (aiMem[key]) show(aiMem[key]);
+  btn.onclick = async () => {
+    btn.classList.add("hide"); note.classList.add("hide"); wait.classList.remove("hide");
+    try { const d = await callAi({ prompt: desc }); aiMem[key] = d; show(d); }
+    catch(e){ note.textContent = e.message; note.classList.remove("hide"); btn.textContent = "✨ Try the Realistic AI Image again"; btn.classList.remove("hide"); }
+    wait.classList.add("hide");
+  };
+  return box;
+}
+async function callAi(body){
+  const r = await fetch("/api/aiimage", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.data) throw new Error(d.error || d.message || "The picture couldn't be made this time.");
+  return { type: d.type, data: d.data };
+}
+function downloadPic(d){
+  if (!d) return;
+  const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([bytes], { type: d.type }));
+  const name = aiName || "the-answer-man";
+  a.download = String(name).replace(/[^a-z0-9 _-]+/gi, "").trim().replace(/\s+/g, "-").toLowerCase().slice(0, 50) + "-ai-image." + (d.type.indexOf("jpeg") > -1 ? "jpg" : "png");
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+/* tap any picture to see it bigger (opens where the picture is) */
+let bigPic = null;
+function openBig(imgEl, aiData){
+  const lb = document.getElementById("lwlb"); if (!lb || !imgEl.src) return;
+  bigPic = aiData;
+  document.getElementById("lwlbImg").src = imgEl.src;
+  document.getElementById("lwlbLbl").classList.toggle("hide", !aiData);
+  document.getElementById("lwlbDl").classList.toggle("hide", !aiData);
+  const top = imgEl.getBoundingClientRect().top + window.scrollY;
+  lb.style.height = Math.max(document.documentElement.scrollHeight, top + 1400) + "px";
+  document.getElementById("lwlbIn").style.marginTop = Math.max(0, top - 60) + "px";
+  lb.style.display = "block";
+}
+function closeBig(){ const lb = document.getElementById("lwlb"); if (lb) lb.style.display = "none"; }
+document.addEventListener("click", e => {
+  const t = e.target; if (!t || !t.id) return;
+  if (t.id === "lwlbX" || t.id === "lwlbImg" || t.id === "lwlb" || t.id === "lwlbIn") closeBig();
+  if (t.id === "lwlbDl") downloadPic(bigPic);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeBig(); });
 
   // ---------- Infographic prompt (user copies it into ChatGPT or Gemini) ----------
   var BLOCK_WORDS = /\b(cartoon characters?|anime|comic book characters?|superheroes?|super heroes?|disney|pixar|marvel|dc comics|looney tunes|hanna[- ]barbera|nintendo|pokemon|pok[eé]mon|video game characters?|mascots?|logos?|album covers?|book covers?|movie posters?)\b/i;
